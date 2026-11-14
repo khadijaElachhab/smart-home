@@ -1,0 +1,6 @@
+.env
+.venv/
+.vscode/
+mosquitto/data/
+mosquitto/config/passwd
+__pycache__/
