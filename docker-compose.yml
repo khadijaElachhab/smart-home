@@ -1,3 +1,14 @@
+x-sim: &sim
+  build: ./simulators
+  restart: unless-stopped
+  depends_on:
+    - mosquitto
+  environment:
+    MQTT_HOST: mosquitto
+    MQTT_PORT: 1883
+    MQTT_USER: ${MQTT_SIM_USER}
+    MQTT_PASSWORD: ${MQTT_SIM_PASSWORD}
+
 services:
   mosquitto:
     image: eclipse-mosquitto:2.0
@@ -8,3 +19,60 @@ services:
     volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+
+  nodered:
+    image: nodered/node-red:3.1.15-18
+    container_name: nodered
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+      - postgres
+    ports:
+      - "1880:1880"
+    environment:
+      TZ: Africa/Casablanca
+      MQTT_HOST: mosquitto
+      MQTT_NR_USER: ${MQTT_NR_USER}
+      MQTT_NR_PASSWORD: ${MQTT_NR_PASSWORD}
+      DB_HOST: postgres
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      NR_ADMIN_USER: ${NR_ADMIN_USER}
+      NR_ADMIN_PASSWORD: ${NR_ADMIN_PASSWORD}
+      NR_CREDENTIAL_SECRET: ${NR_CREDENTIAL_SECRET}
+    volumes:
+      - ./nodered:/data
+
+  sim-lamp:
+    <<: *sim
+    command: ["python", "simulator.py", "lamp"]
+  sim-heater:
+    <<: *sim
+    command: ["python", "simulator.py", "heater"]
+  sim-temp:
+    <<: *sim
+    command: ["python", "simulator.py", "temperature"]
+  sim-motion:
+    <<: *sim
+    command: ["python", "simulator.py", "motion"]
+  sim-door:
+    <<: *sim
+    command: ["python", "simulator.py", "door"]
+
+volumes:
+  pgdata:

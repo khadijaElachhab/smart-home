@@ -1,0 +1,1016 @@
+[
+    {
+        "id": "13424381f6c495df",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "tp5_tab",
+        "type": "tab",
+        "label": "TP5 - AWS IoT",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "242fe15a55f133d6",
+        "type": "mqtt-broker",
+        "name": "mosquitto",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "c5cb46d8ea3c1c91",
+        "type": "postgreSQLConfig",
+        "name": "postgres",
+        "host": "postgres",
+        "hostFieldType": "str",
+        "port": "5432",
+        "portFieldType": "num",
+        "database": "smarthome",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": "10",
+        "maxFieldType": "num",
+        "idle": "1000",
+        "idleFieldType": "num",
+        "connectionTimeout": "10000",
+        "connectionTimeoutFieldType": "num",
+        "userFieldType": "cred",
+        "userEnv": "",
+        "passwordFieldType": "cred",
+        "passwordEnv": ""
+    },
+    {
+        "id": "base1",
+        "type": "ui-base",
+        "name": "Maison",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "navigationStyle": "default",
+        "titleBarStyle": "default"
+    },
+    {
+        "id": "theme1",
+        "type": "ui-theme",
+        "name": "Defaut",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "page1",
+        "type": "ui-page",
+        "name": "Maison",
+        "ui": "base1",
+        "path": "/maison",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "theme1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g1",
+        "type": "ui-group",
+        "name": "États",
+        "page": "page1",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g2",
+        "type": "ui-group",
+        "name": "Commandes",
+        "page": "page1",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g3",
+        "type": "ui-group",
+        "name": "Journal",
+        "page": "page1",
+        "width": "12",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "tls_aws",
+        "type": "tls-config",
+        "name": "TLS AWS IoT",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "d67b3e569698a3515689b78afbb6cf8dfb47961b8d7055b6d0dcccfe29ec6f16-certificate.pem.crt",
+        "keyname": "d67b3e569698a3515689b78afbb6cf8dfb47961b8d7055b6d0dcccfe29ec6f16-private.pem.key",
+        "caname": "AmazonRootCA1.pem",
+        "servername": "arliyy5dz1adg-ats.iot.eu-west-1.amazonaws.com",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "broker_aws",
+        "type": "mqtt-broker",
+        "name": "AWS IoT Core",
+        "broker": "arliyy5dz1adg-ats.iot.eu-west-1.amazonaws.com",
+        "port": "8883",
+        "tls": "tls_aws",
+        "clientid": "s5-etudiant07-capteur",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "13f95c4e12707e8c",
+        "type": "mqtt in",
+        "z": "13424381f6c495df",
+        "name": "États",
+        "topic": "smarthome/+/+/state",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "242fe15a55f133d6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 160,
+        "wires": [
+            [
+                "131dd163e97832d1"
+            ]
+        ]
+    },
+    {
+        "id": "c92dad1392147c84",
+        "type": "mqtt in",
+        "z": "13424381f6c495df",
+        "name": "Événements",
+        "topic": "smarthome/+/+/event",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "242fe15a55f133d6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "131dd163e97832d1"
+            ]
+        ]
+    },
+    {
+        "id": "db36e08c48ebbcf2",
+        "type": "mqtt in",
+        "z": "13424381f6c495df",
+        "name": "Commandes",
+        "topic": "smarthome/+/+/cmd",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "242fe15a55f133d6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "131dd163e97832d1"
+            ]
+        ]
+    },
+    {
+        "id": "131dd163e97832d1",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "Valider",
+        "func": "// Topic attendu : smarthome/<room>/<device>/<state|event|cmd>\nconst parts = (msg.topic || \"\").split(\"/\");\nconst room = parts[1] || \"unknown\";\nconst kind = parts[3];\n\n// Message invalide : on l'enregistre comme événement d'erreur, sans arrêter le flow\nfunction reject(reason) {\n    msg.query = \"INSERT INTO events (device_id, kind, detail) VALUES (NULL, 'error', $1::jsonb)\";\n    msg.params = [JSON.stringify({\n        topic: msg.topic,\n        raw: String(msg.payload).slice(0, 2000),\n        reason: reason\n    })];\n    node.warn(\"Message rejeté : \" + reason);\n    return msg;\n}\n\nlet data;\ntry {\n    data = JSON.parse(msg.payload);\n} catch (e) {\n    return reject(\"JSON invalide\");\n}\n\nif (!data || typeof data !== \"object\" || Array.isArray(data)) {\n    return reject(\"le message n'est pas un objet JSON\");\n}\n\n// Pour une commande, l'identifiant peut venir du topic (ex. lamp + salon -> lamp_salon)\nconst deviceId = data.device_id || (kind === \"cmd\" && parts[2] ? parts[2] + \"_\" + room : null);\nif (!deviceId) {\n    return reject(\"device_id manquant\");\n}\n\n// ts accepté en ISO 8601 ou en epoch (secondes ou millisecondes)\nlet t = data.ts;\nif (t === undefined || t === null) {\n    if (kind !== \"cmd\") return reject(\"ts manquant\");\n    t = Date.now();\n}\nif (typeof t === \"number\") t = t < 1e12 ? t * 1000 : t;\nconst d = new Date(t);\nif (isNaN(d.getTime())) {\n    return reject(\"ts invalide\");\n}\nconst ts = d.toISOString();\n\nif (kind === \"state\") {\n    msg.query = `WITH ins AS (\n        INSERT INTO states (device_id, room, type, value, ts)\n        VALUES ($1::text, $2::text, $3::text, $4::jsonb, $5::timestamptz)\n    )\n    INSERT INTO shadow (device_id, reported, updated)\n    VALUES ($1::text, $4::jsonb, now())\n    ON CONFLICT (device_id) DO UPDATE SET reported = EXCLUDED.reported, updated = now()`;\n    msg.params = [deviceId, room, data.type || \"state\", JSON.stringify(data.value ?? null), ts];\n\n} else if (kind === \"event\") {\n    msg.query = `INSERT INTO events (device_id, kind, detail, ts)\n                 VALUES ($1::text, $2::text, $3::jsonb, $4::timestamptz)`;\n    msg.params = [deviceId, data.type || \"event\", JSON.stringify(data.value ?? null), ts];\n\n} else if (kind === \"cmd\") {\n    const cmdValue = JSON.stringify(data.value ?? data);\n    msg.query = `WITH ins AS (\n        INSERT INTO commands (device_id, value, source, ts)\n        VALUES ($1::text, $2::jsonb, $3::text, $4::timestamptz)\n    )\n    INSERT INTO shadow (device_id, desired, updated)\n    VALUES ($1::text, $2::jsonb, now())\n    ON CONFLICT (device_id) DO UPDATE SET desired = EXCLUDED.desired, updated = now()`;\n    msg.params = [deviceId, cmdValue, data.source || \"dashboard\", ts];\n\n} else {\n    return reject(\"type de topic inconnu : \" + kind);\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 240,
+        "wires": [
+            [
+                "ae4f38f427dd69df"
+            ]
+        ]
+    },
+    {
+        "id": "ae4f38f427dd69df",
+        "type": "postgresql",
+        "z": "13424381f6c495df",
+        "name": "Enregistrer en base",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "c5cb46d8ea3c1c91",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 630,
+        "y": 240,
+        "wires": [
+            [
+                "4bce13a98cf7d16c"
+            ]
+        ]
+    },
+    {
+        "id": "4bce13a98cf7d16c",
+        "type": "debug",
+        "z": "13424381f6c495df",
+        "name": "Résultat base",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "in1",
+        "type": "mqtt in",
+        "z": "13424381f6c495df",
+        "name": "États salon",
+        "topic": "smarthome/salon/+/state",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "242fe15a55f133d6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 520,
+        "wires": [
+            [
+                "fn1"
+            ]
+        ]
+    },
+    {
+        "id": "fn1",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "Répartir les états",
+        "func": "const p = msg.payload;\nif (!p || !p.value || !p.device_id) return null;\nconst v = p.value;\nconst o = [null,null,null,null,null,null,null,null];\nswitch (p.device_id) {\n  case 'temp_salon': o[0] = {payload: v.temperature + ' °C'}; break;\n  case 'lamp_salon': o[1] = {payload: v.on ? 'allumée' : 'éteinte'}; o[2] = {payload: !!v.on}; break;\n  case 'heater_salon': o[3] = {payload: (v.on ? 'allumé' : 'éteint') + ' (consigne ' + v.target + ' °C)'}; o[4] = {payload: !!v.on}; o[5] = {payload: Number(v.target)}; break;\n  case 'door_salon': o[6] = {payload: v.open ? 'ouverte' : 'fermée'}; break;\n  case 'motion_salon': o[7] = {payload: v.motion ? 'détecté' : 'aucun'}; break;\n}\nreturn o;",
+        "outputs": 8,
+        "x": 360,
+        "y": 520,
+        "wires": [
+            [
+                "t1"
+            ],
+            [
+                "t2"
+            ],
+            [
+                "s1"
+            ],
+            [
+                "t3"
+            ],
+            [
+                "s2"
+            ],
+            [
+                "sl1"
+            ],
+            [
+                "t4"
+            ],
+            [
+                "t5"
+            ]
+        ]
+    },
+    {
+        "id": "t1",
+        "type": "ui-text",
+        "z": "13424381f6c495df",
+        "group": "g1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Température",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 610,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "t2",
+        "type": "ui-text",
+        "z": "13424381f6c495df",
+        "group": "g1",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Lampe",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 610,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "t3",
+        "type": "ui-text",
+        "z": "13424381f6c495df",
+        "group": "g1",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Chauffage",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 610,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "t4",
+        "type": "ui-text",
+        "z": "13424381f6c495df",
+        "group": "g1",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Porte",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 610,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "t5",
+        "type": "ui-text",
+        "z": "13424381f6c495df",
+        "group": "g1",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Mouvement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 610,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "s1",
+        "type": "ui-switch",
+        "z": "13424381f6c495df",
+        "name": "",
+        "label": "Lampe",
+        "group": "g2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 610,
+        "y": 620,
+        "wires": [
+            [
+                "c1"
+            ]
+        ]
+    },
+    {
+        "id": "s2",
+        "type": "ui-switch",
+        "z": "13424381f6c495df",
+        "name": "",
+        "label": "Chauffage",
+        "group": "g2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 610,
+        "y": 680,
+        "wires": [
+            [
+                "c2"
+            ]
+        ]
+    },
+    {
+        "id": "sl1",
+        "type": "ui-slider",
+        "z": "13424381f6c495df",
+        "group": "g2",
+        "name": "",
+        "label": "Consigne chauffage (°C)",
+        "tooltip": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 5,
+        "max": 30,
+        "step": 1,
+        "className": "",
+        "x": 650,
+        "y": 740,
+        "wires": [
+            [
+                "c3"
+            ]
+        ]
+    },
+    {
+        "id": "c1",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "cmd lampe",
+        "func": "msg.topic = 'smarthome/salon/lamp/cmd';\nmsg.payload = {on: !!msg.payload};\nreturn msg;",
+        "outputs": 1,
+        "x": 860,
+        "y": 620,
+        "wires": [
+            [
+                "out1"
+            ]
+        ]
+    },
+    {
+        "id": "c2",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "cmd chauffage on/off",
+        "func": "msg.topic = 'smarthome/salon/heater/cmd';\nmsg.payload = {on: !!msg.payload};\nreturn msg;",
+        "outputs": 1,
+        "x": 880,
+        "y": 680,
+        "wires": [
+            [
+                "out1"
+            ]
+        ]
+    },
+    {
+        "id": "c3",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "cmd consigne",
+        "func": "msg.topic = 'smarthome/salon/heater/cmd';\nmsg.payload = {target: Number(msg.payload)};\nreturn msg;",
+        "outputs": 1,
+        "x": 870,
+        "y": 740,
+        "wires": [
+            [
+                "out1"
+            ]
+        ]
+    },
+    {
+        "id": "out1",
+        "type": "mqtt out",
+        "z": "13424381f6c495df",
+        "name": "Publier commande",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "242fe15a55f133d6",
+        "x": 1110,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "ain",
+        "type": "mqtt in",
+        "z": "13424381f6c495df",
+        "name": "États pour automatisation",
+        "topic": "smarthome/salon/+/state",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "242fe15a55f133d6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 880,
+        "wires": [
+            [
+                "fna"
+            ]
+        ]
+    },
+    {
+        "id": "fna",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "Scénarios",
+        "func": "const p = msg.payload;\nif (!p || !p.device_id || !p.value) return null;\nconst absence = global.get('absence') || false;\nconst prev = context.get('prev') || {};\nconst v = p.value;\nconst ev = (kind, detail) => ({\n  topic: 'smarthome/salon/automation/event',\n  payload: { device_id: 'automation_salon', room: 'salon', type: 'automation',\n             ts: new Date().toISOString(),\n             value: Object.assign({ event: kind }, detail) }\n});\nlet out = [];\nlet ui = null;\n\nif (p.device_id === 'motion_salon') {\n  const now = !!v.motion;\n  if (prev.motion === false && now) {\n    if (absence) {\n      out.push(ev('alert', { message: 'Mouvement détecté pendant l\\'absence', source: 'motion_salon' }));\n      ui = { payload: 'ALERTE : mouvement pendant l\\'absence' };\n    } else {\n      out.push({ topic: 'smarthome/salon/lamp/cmd', payload: { on: true } });\n      out.push(ev('scenario_light', { message: 'Présence détectée : lampe allumée' }));\n    }\n  }\n  prev.motion = now;\n}\n\nif (p.device_id === 'door_salon') {\n  const now = !!v.open;\n  if (prev.door === false && now && absence) {\n    out.push(ev('alert', { message: 'Porte ouverte pendant l\\'absence', source: 'door_salon' }));\n    ui = { payload: 'ALERTE : porte ouverte pendant l\\'absence' };\n  }\n  prev.door = now;\n}\n\ncontext.set('prev', prev);\nif (out.length === 0 && !ui) return null;\nreturn [out.length ? out : null, ui];",
+        "outputs": 2,
+        "x": 430,
+        "y": 880,
+        "wires": [
+            [
+                "aout"
+            ],
+            [
+                "tal"
+            ]
+        ]
+    },
+    {
+        "id": "msw",
+        "type": "ui-switch",
+        "z": "13424381f6c495df",
+        "name": "",
+        "label": "Mode absence",
+        "group": "g2",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 190,
+        "y": 980,
+        "wires": [
+            [
+                "fnm"
+            ]
+        ]
+    },
+    {
+        "id": "fnm",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "Changer le mode",
+        "func": "var absence = !!msg.payload;\nglobal.set(\"absence\", absence);\nvar list = [];\nlist.push({ topic: \"smarthome/salon/automation/event\", payload: { device_id: \"automation_salon\", room: \"salon\", type: \"automation\", ts: new Date().toISOString(), value: { event: \"mode_change\", mode: absence ? \"absence\" : \"presence\" } } });\nif (absence) { list.push({ topic: \"smarthome/salon/lamp/cmd\", payload: { on: false } }); }\nvar clear = null;\nif (!absence) { clear = { payload: \"aucune\" }; }\nreturn [list, clear];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 980,
+        "wires": [
+            [
+                "aout"
+            ],
+            [
+                "tal"
+            ]
+        ]
+    },
+    {
+        "id": "aout",
+        "type": "mqtt out",
+        "z": "13424381f6c495df",
+        "name": "Publier automatisation",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "242fe15a55f133d6",
+        "x": 700,
+        "y": 930,
+        "wires": []
+    },
+    {
+        "id": "tal",
+        "type": "ui-text",
+        "z": "13424381f6c495df",
+        "group": "g1",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Dernière alerte",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 680,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "jinj",
+        "type": "inject",
+        "z": "13424381f6c495df",
+        "name": "Toutes les 5 s",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "tick",
+        "x": 180,
+        "y": 1100,
+        "wires": [
+            [
+                "jfn"
+            ]
+        ]
+    },
+    {
+        "id": "jdd",
+        "type": "ui-dropdown",
+        "z": "13424381f6c495df",
+        "group": "g3",
+        "name": "",
+        "label": "Filtrer",
+        "tooltip": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Tous",
+                "value": "tous",
+                "type": "str"
+            },
+            {
+                "label": "Alertes",
+                "value": "alert",
+                "type": "str"
+            },
+            {
+                "label": "Automatisations",
+                "value": "automation",
+                "type": "str"
+            },
+            {
+                "label": "Porte",
+                "value": "door",
+                "type": "str"
+            },
+            {
+                "label": "Mouvement",
+                "value": "motion",
+                "type": "str"
+            },
+            {
+                "label": "Erreurs",
+                "value": "error",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "filtre",
+        "topicType": "str",
+        "className": "",
+        "x": 180,
+        "y": 1160,
+        "wires": [
+            [
+                "jfn"
+            ]
+        ]
+    },
+    {
+        "id": "jfn",
+        "type": "function",
+        "z": "13424381f6c495df",
+        "name": "Construire la requête",
+        "func": "if (msg.topic === 'filtre') { flow.set('journal_filtre', msg.payload); }\nconst f = flow.get('journal_filtre') || 'tous';\nmsg.query = `SELECT id, to_char(ts AT TIME ZONE 'UTC', 'DD/MM HH24:MI:SS') AS heure, device_id AS equipement, kind AS type, detail->>'event' AS evenement, COALESCE(detail->>'message', detail->>'mode', detail->>'reason', '') AS information FROM events WHERE $1::text = 'tous' OR kind = $1::text OR detail->>'event' = $1::text ORDER BY id DESC LIMIT 15`;\nmsg.params = [f];\nreturn msg;",
+        "outputs": 1,
+        "x": 420,
+        "y": 1130,
+        "wires": [
+            [
+                "jpg"
+            ]
+        ]
+    },
+    {
+        "id": "jpg",
+        "type": "postgresql",
+        "z": "13424381f6c495df",
+        "name": "Lire les événements",
+        "query": "",
+        "postgreSQLConfig": "c5cb46d8ea3c1c91",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 660,
+        "y": 1130,
+        "wires": [
+            [
+                "jtb"
+            ]
+        ]
+    },
+    {
+        "id": "jtb",
+        "type": "ui-table",
+        "z": "13424381f6c495df",
+        "group": "g3",
+        "name": "",
+        "label": "Derniers événements",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 15,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 900,
+        "y": 1130,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "inj_auto",
+        "type": "inject",
+        "z": "tp5_tab",
+        "name": "Mesure toutes les 5 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "fn_capteur"
+            ]
+        ]
+    },
+    {
+        "id": "fn_capteur",
+        "type": "function",
+        "z": "tp5_tab",
+        "name": "Capteur simulé",
+        "func": "const temperature = Math.round((22 + Math.random() * 8) * 10) / 10;\nconst humidite = Math.round((45 + Math.random() * 25) * 10) / 10;\nmsg.payload = {\n  device_id: \"s5-etudiant07-capteur\",\n  temperature: temperature,\n  humidite: humidite,\n  horodatage: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 200,
+        "wires": [
+            [
+                "mqtt_out",
+                "dbg"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out",
+        "type": "mqtt out",
+        "z": "tp5_tab",
+        "name": "",
+        "topic": "fso/s5/etudiant07/telemetry",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_aws",
+        "x": 700,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "dbg",
+        "type": "debug",
+        "z": "tp5_tab",
+        "name": "debug TP5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "inj_pic",
+        "type": "inject",
+        "z": "tp5_tab",
+        "name": "Simuler un pic",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"device_id\":\"s5-etudiant07-capteur\",\"temperature\":41.5,\"humidite\":85,\"horodatage\":\"pic-manuel\"}",
+        "payloadType": "json",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "mqtt_out"
+            ]
+        ]
+    }
+]
