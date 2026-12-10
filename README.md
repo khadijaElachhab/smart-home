@@ -263,4 +263,4 @@ smart-home/
 
 ## Auteurs
 
-[Nom Prénom], [Nom Prénom]
+Khadija El Achhab, Siham Bouzid
